@@ -1,320 +1,155 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ============================================================
-   DARK THEME (Night Mode) — Cyberpunk / Developer Room Aesthetic
-   Font: Space Grotesk (Tech Grotesk) & JetBrains Mono (Hacker)
+   DARK THEME — Midnight Blue & Violet
    ============================================================ */
 :root,
 html.dark {
-  --font-main:       'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-main:       'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-code:       'JetBrains Mono', monospace;
-  --heading-weight:  800;
-  --heading-tracking: -0.035em;
-  --body-tracking:   -0.01em;
 
-  --fg:           255, 255, 255;
-  --bg-start:     11, 15, 23;
-  --bg-end:       15, 23, 42;
+  --bg-page:         #0B1020;
+  --bg-card:         #141C30;
+  --bg-elevated:     #1A243D;
+  --primary:         #6366F1;
+  --accent-blue:     #60A5FA;
+  --accent-violet:   #A78BFA;
 
-  /* Glass surfaces */
-  --glass-bg:     15, 23, 42;
-  --glass-alpha:  0.82;
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-hover:  rgba(30, 41, 59, 0.90);
+  --text-primary:    #F8FAFC;
+  --text-secondary:  #CBD5E1;
+  --text-muted:      #94A3B8;
+  --border-subtle:   #29334D;
 
-  /* Card surfaces */
-  --card-bg:      20, 29, 48;
-  --card-alpha:   0.75;
-  --card-border:  rgba(255, 255, 255, 0.10);
+  --nav-bg:          rgba(11, 16, 32, 0.92);
+  --nav-border:      #29334D;
 
-  /* Text theme */
-  --text-primary:   #ffffff;
-  --text-secondary: #cbd5e1;
-  --text-muted:     #94a3b8;
-
-  /* Navbar */
-  --nav-bg:       rgba(10, 15, 26, 0.78);
-  --nav-border:   rgba(255, 255, 255, 0.10);
-
-  /* Scrollbar */
-  --scrollbar-track: #0B0F17;
-  --scrollbar-thumb: #334155;
-  --scrollbar-hover: #64748b;
-
-  /* Ambient glow */
-  --glow-top:    rgba(168, 85, 247, 0.15);
-  --glow-bottom: rgba(99, 102, 241, 0.15);
+  --scrollbar-track: #0B1020;
+  --scrollbar-thumb: #29334D;
+  --scrollbar-hover: #3B496E;
 }
 
 /* ============================================================
-   LIGHT THEME (Day Mode) — Organic Modernist / Botanical Aesthetic
-   Font: Plus Jakarta Sans (Clean, elegant, rounded geometric curves)
+   LIGHT THEME — Soft Mint Green
    ============================================================ */
 html.light {
-  --font-main:       'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-code:       'Plus Jakarta Sans', sans-serif;
-  --heading-weight:  800;
-  --heading-tracking: -0.02em;
-  --body-tracking:   0.005em;
+  --font-main:       'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-code:       'JetBrains Mono', monospace;
 
-  --fg:           5, 30, 15;
-  --bg-start:     240, 253, 244;
-  --bg-end:       220, 252, 231;
+  --bg-page:         #F4FAF6;
+  --bg-card:         #FFFFFF;
+  --bg-elevated:     #ECF7F0;
+  --primary:         #BBE7C9;
+  --accent:          #39865A;
+  --secondary:       #D1FAE5;
 
-  /* Glass surfaces — frosted white-emerald */
-  --glass-bg:     255, 255, 255;
-  --glass-alpha:  0.88;
-  --glass-border: rgba(16, 185, 129, 0.35);
-  --glass-hover:  rgba(255, 255, 255, 0.96);
+  --text-primary:    #183B2B;
+  --text-secondary:  #2B5440;
+  --text-muted:      #607568;
+  --border-subtle:   #DDEBE1;
 
-  /* Card surfaces */
-  --card-bg:      255, 255, 255;
-  --card-alpha:   0.84;
-  --card-border:  rgba(16, 185, 129, 0.28);
+  --nav-bg:          rgba(255, 255, 255, 0.94);
+  --nav-border:      #DDEBE1;
 
-  /* Text theme — deep rich forest contrast */
-  --text-primary:   #041f0f;
-  --text-secondary: #064e3b;
-  --text-muted:     #14532d;
-
-  /* Navbar */
-  --nav-bg:       rgba(255, 255, 255, 0.85);
-  --nav-border:   rgba(16, 185, 129, 0.30);
-
-  /* Scrollbar */
-  --scrollbar-track: #dcfce7;
-  --scrollbar-thumb: #86efac;
-  --scrollbar-hover: #4ade80;
-
-  /* Ambient glow */
-  --glow-top:    rgba(34, 197, 94, 0.20);
-  --glow-bottom: rgba(16, 185, 129, 0.18);
+  --scrollbar-track: #F4FAF6;
+  --scrollbar-thumb: #BBE7C9;
+  --scrollbar-hover: #39865A;
 }
 
 /* ============================================================
-   BASE BODY & TYPOGRAPHY APPLICATION
+   BASE BODY & TYPOGRAPHY
    ============================================================ */
 body {
   font-family: var(--font-main);
-  letter-spacing: var(--body-tracking);
+  background-color: var(--bg-page);
   color: var(--text-primary);
   min-height: 100vh;
-  transition: color 0.4s ease, font-family 0.3s ease;
-  background: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Code and tech font elements */
 code, pre, .font-mono {
   font-family: var(--font-code) !important;
 }
 
 /* ============================================================
-   THEME-SPECIFIC TEXT STYLING
+   CLEAN SURFACES (12px cards, subtle borders, no heavy glass)
    ============================================================ */
-
-/* ── Night Mode (Cyber / Tech / Neon) ── */
-html.dark .hero-heading {
-  font-family: var(--font-main);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  color: #ffffff;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.95), 0 0 45px rgba(168, 85, 247, 0.35);
-}
-
-html.dark .hero-subtext {
-  font-family: var(--font-main);
-  letter-spacing: -0.015em;
-  line-height: 1.6;
-  color: #e2e8f0;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
-}
-
-html.dark .badge-pill {
-  font-family: var(--font-code);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-html.dark .input-label {
-  font-family: var(--font-code);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-/* ── Day Mode (Clean / Organic / Elegant Botanical) ── */
-html.light .hero-heading {
-  font-family: var(--font-main);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.18;
-  color: #041f0f;
-  text-shadow: 0 1px 18px rgba(255, 255, 255, 0.95), 0 0 35px rgba(255, 255, 255, 0.85);
-}
-
-html.light .hero-subtext {
-  font-family: var(--font-main);
-  letter-spacing: 0.005em;
-  line-height: 1.65;
-  color: #064e3b;
-  text-shadow: 0 1px 14px rgba(255, 255, 255, 0.95);
-}
-
-html.light .badge-pill {
-  font-family: var(--font-main);
-  letter-spacing: 0.02em;
-}
-
-html.light .input-label {
-  font-family: var(--font-main);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  font-weight: 800;
-}
-
-/* ============================================================
-   GLASS SURFACES
-   ============================================================ */
-.glass-panel {
-  background: rgba(var(--glass-bg), var(--glass-alpha));
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 20px 50px 0 rgba(0, 0, 0, 0.18);
-  transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
-}
-
+.surface-card,
+.glass-panel,
 .glass-card {
-  background: rgba(var(--card-bg), var(--card-alpha));
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--card-border);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-html.dark .glass-card:hover {
-  background: rgba(30, 41, 59, 0.90);
-  border-color: rgba(236, 72, 153, 0.50);
-  box-shadow: 0 12px 36px 0 rgba(236, 72, 153, 0.20);
+html.light .surface-card,
+html.light .glass-panel,
+html.light .glass-card {
+  box-shadow: 0 1px 3px rgba(24, 59, 43, 0.04), 0 4px 12px rgba(24, 59, 43, 0.03);
+}
+
+html.dark .surface-card,
+html.dark .glass-panel,
+html.dark .glass-card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 4px 14px rgba(0, 0, 0, 0.16);
 }
 
 html.light .glass-card:hover {
-  background: rgba(255, 255, 255, 0.98);
-  border-color: rgba(16, 185, 129, 0.55);
-  box-shadow: 0 12px 36px 0 rgba(16, 185, 129, 0.22);
+  border-color: #BBE7C9;
+  box-shadow: 0 4px 16px rgba(57, 134, 90, 0.08);
+}
+
+html.dark .glass-card:hover {
+  border-color: #3E4C73;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
 }
 
 /* ============================================================
-   GRADIENT TEXT (distinct styling per theme)
+   LIGHT MODE UTILITY ALIGNMENT (for existing components)
    ============================================================ */
-html.dark .gradient-text {
-  font-family: var(--font-main);
-  letter-spacing: -0.04em;
-  background: linear-gradient(135deg, #38bdf8 0%, #c084fc 45%, #f472b6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.95));
-}
+html.light .text-white           { color: #183B2B !important; }
+html.light .text-slate-100,
+html.light .text-slate-200       { color: #183B2B !important; }
+html.light .text-slate-300       { color: #2B5440 !important; }
+html.light .text-slate-400,
+html.light .text-slate-500       { color: #607568 !important; }
 
-html.light .gradient-text {
-  font-family: var(--font-main);
-  letter-spacing: -0.025em;
-  background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #0284c7 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 1px 12px rgba(255, 255, 255, 0.98));
-}
-
-/* ============================================================
-   LIGHT MODE TEXT & COMPONENT OVERRIDES
-   ============================================================ */
-html.light .text-white           { color: #041f0f !important; }
-html.light .text-slate-400       { color: #064e3b !important; }
-html.light .text-slate-300       { color: #053b1b !important; }
-html.light .text-slate-500       { color: #0f5132 !important; }
-html.light .text-slate-200       { color: #021a0c !important; }
-
-/* Light mode badges */
-html.light .bg-pink-500\/10      { background-color: rgba(16, 185, 129, 0.18) !important; }
-html.light .border-pink-500\/30  { border-color: rgba(16, 185, 129, 0.40) !important; }
-html.light .text-pink-300        { color: #065f46 !important; }
-html.light .text-pink-400        { color: #047857 !important; }
-
-html.light .bg-indigo-500\/20    { background-color: rgba(13, 148, 136, 0.18) !important; }
-html.light .border-indigo-500\/40{ border-color: rgba(13, 148, 136, 0.40) !important; }
-html.light .text-indigo-300      { color: #0f766e !important; }
-html.light .text-indigo-400      { color: #0d9488 !important; }
-
-html.light .bg-purple-500\/20    { background-color: rgba(20, 184, 166, 0.18) !important; }
-html.light .border-purple-500\/40{ border-color: rgba(20, 184, 166, 0.40) !important; }
-html.light .text-purple-300      { color: #0f766e !important; }
-html.light .text-purple-400      { color: #0d9488 !important; }
-
-/* Light mode background surface overrides — wildcard coverage for all opacities */
 html.light [class*="bg-slate-950"],
 html.light [class*="bg-slate-900"],
 html.light [class*="bg-slate-800"],
 html.light [class*="bg-indigo-950"] {
-  background-color: #ffffff !important;
-  border-color: rgba(16, 185, 129, 0.35) !important;
-}
-
-html.light [class*="bg-slate-950/70"],
-html.light [class*="bg-slate-950/60"],
-html.light [class*="bg-slate-950/80"],
-html.light [class*="bg-slate-900/80"],
-html.light [class*="bg-slate-900/60"],
-html.light [class*="bg-indigo-950/30"],
-html.light [class*="bg-indigo-950/20"] {
-  background-color: rgba(240, 253, 244, 0.95) !important;
-  border-color: rgba(16, 185, 129, 0.35) !important;
-  box-shadow: 0 2px 8px rgba(0, 40, 15, 0.04) !important;
-}
-
-/* Light mode text colors — high contrast dark botanical green */
-html.light .text-white,
-html.light .text-slate-100,
-html.light .text-slate-200,
-html.light .text-slate-300 {
-  color: #032612 !important;
-}
-
-html.light .text-slate-400,
-html.light .text-slate-500 {
-  color: #0d592f !important;
-}
-
-/* Light mode button overrides */
-html.light [class*="bg-purple-600/30"],
-html.light [class*="bg-purple-600"] {
-  background: linear-gradient(135deg, #059669 0%, #0d9488 100%) !important;
-  border-color: rgba(5, 150, 105, 0.50) !important;
-  color: #ffffff !important;
-}
-
-html.light [class*="text-purple-200"] {
-  color: #ffffff !important;
-  font-weight: 700 !important;
+  background-color: #FFFFFF !important;
+  border-color: #DDEBE1 !important;
 }
 
 html.light .border-slate-800,
 html.light .border-slate-700 {
-  border-color: rgba(16, 185, 129, 0.30) !important;
+  border-color: #DDEBE1 !important;
+}
+
+/* Preserve white text inside explicit solid accent buttons in light mode */
+html.light button.text-white,
+html.light a.text-white,
+html.light .bg-emerald-600 .text-white,
+html.light .bg-\[\#39865A\],
+html.light .bg-\[\#39865A\] * {
+  color: #FFFFFF !important;
 }
 
 /* ============================================================
-   NAVBAR — theme aware
+   NAVBAR
    ============================================================ */
 nav.themed-nav {
-  background: var(--nav-bg);
-  border-bottom-color: var(--nav-border);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  transition: background 0.4s ease, border-color 0.4s ease;
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 /* ============================================================
@@ -326,148 +161,55 @@ nav.themed-nav {
 ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
 
 /* ============================================================
-   THEME TOGGLE BUTTON
+   THEME TOGGLE BUTTON (8px radius)
    ============================================================ */
 .theme-toggle {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 700;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
   cursor: pointer;
-  border: 1px solid;
-  transition: all 0.25s ease;
-}
-
-html.dark .theme-toggle {
-  font-family: var(--font-code);
-  letter-spacing: 0.03em;
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 html.dark .theme-toggle:hover {
-  background: rgba(255, 255, 255, 0.20);
-  border-color: rgba(251, 191, 36, 0.60);
-}
-
-html.light .theme-toggle {
-  font-family: var(--font-main);
-  letter-spacing: 0.01em;
-  background: rgba(16, 185, 129, 0.16);
-  border-color: rgba(16, 185, 129, 0.40);
-  color: #022c15;
+  background-color: #1A243D;
+  border-color: #6366F1;
 }
 
 html.light .theme-toggle:hover {
-  background: rgba(16, 185, 129, 0.28);
-  border-color: rgba(16, 185, 129, 0.60);
+  background-color: #D1FAE5;
+  border-color: #BBE7C9;
 }
 
 /* ============================================================
    SELECTION HIGHLIGHT
    ============================================================ */
 html.light ::selection {
-  background: rgba(16, 185, 129, 0.35);
-  color: #041f0f;
+  background: #D1FAE5;
+  color: #183B2B;
 }
 html.dark ::selection {
-  background: rgba(236, 72, 153, 0.40);
-  color: #fff;
+  background: rgba(99, 102, 241, 0.35);
+  color: #F8FAFC;
 }
 
 /* ============================================================
-   MICRO-ANIMATIONS & GLOW UTILITIES
+   SUBTLE TRANSITIONS (150–250ms)
    ============================================================ */
 @keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.98); }
-  to   { opacity: 1; transform: scale(1); }
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(4px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-
-@keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 15px rgba(236, 72, 153, 0.25); }
-  50% { box-shadow: 0 0 28px rgba(236, 72, 153, 0.55), 0 0 45px rgba(99, 102, 241, 0.35); }
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
 .animate-fadeIn {
-  animation: fadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-slideUp {
-  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-.animate-pulseGlow {
-  animation: pulseGlow 3s ease-in-out infinite;
-}
-
-.hover-lift {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.hover-lift:hover {
-  transform: translateY(-4px);
-}
-
-.btn-shine {
-  position: relative;
-  overflow: hidden;
-}
-.btn-shine::after {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: linear-gradient(
-    60deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.18) 25%,
-    transparent 30%
-  );
-  transform: rotate(30deg);
-  transition: transform 0.8s ease;
-}
-.btn-shine:hover::after {
-  transform: rotate(30deg) translate(80%, 80%);
-}
-
-.glow-border {
-  position: relative;
-}
-.glow-border::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(236, 72, 153, 0.4), rgba(99, 102, 241, 0.4));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+  animation: fadeIn 0.2s ease-out forwards;
 }
 
 /* ============================================================
@@ -480,12 +222,10 @@ html.dark ::selection {
     font-family: Arial, Helvetica, sans-serif !important;
   }
 
-  /* Hide all web application chrome */
   nav,
   header,
   footer,
   .theme-toggle,
-  video,
   .no-print,
   button,
   .modal-overlay {
@@ -496,7 +236,6 @@ html.dark ::selection {
     display: block !important;
   }
 
-  /* Resume print layout */
   .resume-print-container {
     width: 100% !important;
     max-width: 100% !important;

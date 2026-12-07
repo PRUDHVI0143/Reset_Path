@@ -255,13 +255,13 @@ export default function CareerAnalysisDetailPage() {
   return (
     <div className="max-w-6xl mx-auto px-6 py-8 space-y-8">
       {/* Top Header & Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           onClick={() => router.push("/")}
-          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl glass-card text-xs font-semibold transition-all ${
+          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-xs font-medium transition-colors duration-150 ${
             isLight
-              ? "text-emerald-950 hover:text-emerald-700 border-emerald-400/30 hover:border-emerald-500 shadow-sm"
-              : "text-slate-300 hover:text-white hover:border-pink-500/40"
+              ? "bg-white text-[#183B2B] border-[#DDEBE1] hover:bg-[#F4FAF6] hover:border-[#BBE7C9]"
+              : "bg-[#141C30] text-[#CBD5E1] border-[#29334D] hover:text-[#F8FAFC] hover:border-[#6366F1]/50"
           }`}
         >
           <ArrowLeft className="w-4 h-4" />
@@ -270,66 +270,66 @@ export default function CareerAnalysisDetailPage() {
 
         {/* View Mode Tabs */}
         <div
-          className={`flex items-center p-1 rounded-2xl border ${
+          className={`flex items-center p-1 rounded-xl border ${
             isLight
-              ? "bg-white/80 border-emerald-400/30 shadow-sm"
-              : "bg-slate-900 border-slate-800"
+              ? "bg-white border-[#DDEBE1]"
+              : "bg-[#141C30] border-[#29334D]"
           }`}
         >
           <button
             onClick={() => setActiveTab("prep")}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-1.5 ${
               activeTab === "prep"
                 ? isLight
-                  ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg shadow-emerald-600/20"
-                  : "bg-gradient-to-r from-pink-600 to-purple-600 text-white shadow-lg shadow-pink-600/20"
+                  ? "bg-[#39865A] text-white"
+                  : "bg-[#6366F1] text-white"
                 : isLight
-                  ? "text-emerald-800 hover:text-emerald-950"
-                  : "text-slate-400 hover:text-white"
+                  ? "text-[#607568] hover:text-[#183B2B]"
+                  : "text-[#94A3B8] hover:text-[#F8FAFC]"
             }`}
           >
-            <Rocket className="w-4 h-4" />
+            <Rocket className="w-3.5 h-3.5" />
             <span>Recommended Projects &amp; Prep</span>
           </button>
           <button
             onClick={() => setActiveTab("resume")}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-1.5 ${
               activeTab === "resume"
                 ? isLight
-                  ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg shadow-emerald-600/20"
-                  : "bg-gradient-to-r from-pink-600 to-purple-600 text-white shadow-lg shadow-pink-600/20"
+                  ? "bg-[#39865A] text-white"
+                  : "bg-[#6366F1] text-white"
                 : isLight
-                  ? "text-emerald-800 hover:text-emerald-950"
-                  : "text-slate-400 hover:text-white"
+                  ? "text-[#607568] hover:text-[#183B2B]"
+                  : "text-[#94A3B8] hover:text-[#F8FAFC]"
             }`}
           >
-            <FileText className="w-4 h-4" />
+            <FileText className="w-3.5 h-3.5" />
             <span>Live Rebuilt Resume Studio</span>
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setIsInterviewModalOpen(true)}
-            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 shadow-lg transition-all hover:scale-[1.02] ${
+            className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors duration-150 ${
               isLight
-                ? "bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-emerald-700/20"
-                : "bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-pink-500/25"
+                ? "bg-[#39865A] hover:bg-[#2F714B] text-white"
+                : "bg-[#6366F1] hover:bg-[#5558E6] text-white"
             }`}
           >
             <Mic className="w-3.5 h-3.5" />
             <span>AI Mock Interview</span>
-            <span className="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase bg-white/20 tracking-wider">
+            <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-white/20">
               Speech
             </span>
           </button>
 
           <button
             onClick={() => setIsShareModalOpen(true)}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition-all ${
+            className={`px-3.5 py-2 rounded-lg text-xs font-medium flex items-center gap-1.5 border transition-colors duration-150 ${
               isLight
-                ? "bg-white text-emerald-950 border-emerald-300 hover:bg-emerald-50"
-                : "bg-slate-900 text-purple-200 border-purple-600/50 hover:bg-slate-800"
+                ? "bg-white text-[#183B2B] border-[#DDEBE1] hover:bg-[#F4FAF6]"
+                : "bg-[#141C30] text-[#F8FAFC] border-[#29334D] hover:bg-[#1A243D]"
             }`}
           >
             <Share2 className="w-3.5 h-3.5" />
@@ -341,10 +341,10 @@ export default function CareerAnalysisDetailPage() {
               setActiveTab("resume");
               setTimeout(() => window.print(), 350);
             }}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition-all ${
+            className={`px-3.5 py-2 rounded-lg text-xs font-medium flex items-center gap-1.5 border transition-colors duration-150 ${
               isLight
-                ? "bg-white text-emerald-950 border-emerald-300 hover:bg-emerald-50"
-                : "bg-slate-900 text-slate-200 border-slate-700 hover:bg-slate-800"
+                ? "bg-white text-[#183B2B] border-[#DDEBE1] hover:bg-[#F4FAF6]"
+                : "bg-[#141C30] text-[#F8FAFC] border-[#29334D] hover:bg-[#1A243D]"
             }`}
           >
             <Printer className="w-3.5 h-3.5" />

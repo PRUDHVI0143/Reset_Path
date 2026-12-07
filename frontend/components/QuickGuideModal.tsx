@@ -1,24 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   HelpCircle,
   X,
-  Sparkles,
   Github,
   Building2,
   Mic,
   FileText,
-  Info,
-  ShieldCheck,
-  Zap,
   Target,
   Bot,
   Layers,
   Cpu,
   Terminal,
-  Activity,
-  CheckCircle2,
   Lock
 } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
@@ -29,239 +23,206 @@ export default function QuickGuideModal() {
   const { theme } = useTheme();
   const isLight = theme === "light";
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
+
   const pipelineSteps = [
     {
       step: "01",
-      icon: <Github className="w-4 h-4 text-purple-400" />,
+      icon: <Github className="w-4 h-4" />,
       title: "GitHub Ingestion & Repository Parsing",
-      desc: "Connect your public GitHub username. Reset Path traverses commit trees, extracts language frequency, language distributions, and analyzes real system engineering complexity.",
+      desc: "Connect your public GitHub username. Reset Path analyzes repositories, language distributions, and system engineering complexity.",
       tag: "Live Ingest"
     },
     {
       step: "02",
-      icon: <Building2 className="w-4 h-4 text-teal-400" />,
+      icon: <Building2 className="w-4 h-4" />,
       title: "Target Company Intelligence Alignment",
-      desc: "Our engine maps your repositories against hiring rubrics and interview loop structures of top tech firms (Google, OpenAI, Stripe, Amazon, Meta).",
+      desc: "Maps your repositories against hiring rubrics and interview loop structures of top tech companies.",
       tag: "JD Matching"
     },
     {
       step: "03",
-      icon: <Target className="w-4 h-4 text-indigo-400" />,
+      icon: <Target className="w-4 h-4" />,
       title: "ATS Keyword Scanner & 5-Axis Radar",
-      desc: "Simulate enterprise screening algorithms (Workday, Taleo). Identify critical keyword gaps and calculate your 5-axis competency radar score.",
+      desc: "Simulates enterprise screening filters to identify missing keywords and calculate your 5-axis competency radar score.",
       tag: "Screening Audit"
     },
     {
       step: "04",
-      icon: <Mic className="w-4 h-4 text-pink-400" />,
+      icon: <Mic className="w-4 h-4" />,
       title: "AI Voice Mock Interview & STAR Defense",
-      desc: "Defend your actual code in real-time conversational AI audio mock interviews with follow-ups on system bottlenecks and trade-offs.",
+      desc: "Practice defending your code in interactive mock interviews with follow-ups on system bottlenecks and trade-offs.",
       tag: "Audio Simulation"
     }
   ];
 
   const engineFeatures = [
     {
-      icon: <Target className="w-4 h-4 text-pink-400" />,
+      icon: <Target className="w-4 h-4" />,
       title: "5-Axis Company Radar",
-      badge: "Real-time Telemetry",
+      badge: "Benchmarking",
       desc: "Evaluates your code footprint across Architecture, System Design, Testing & CI/CD, Stack Alignment, and Domain Mastery."
     },
     {
-      icon: <Cpu className="w-4 h-4 text-teal-400" />,
-      title: "ATS Parser v3.4 Engine",
-      badge: "Pass Rate Simulation",
-      desc: "Simulates Fortune 500 applicant screening filters to reveal exact missing tech keywords and allows 1-click CV injection."
+      icon: <Cpu className="w-4 h-4" />,
+      title: "ATS Parser Engine",
+      badge: "Pass Rate",
+      desc: "Simulates applicant screening filters to reveal exact missing tech keywords and allows 1-click CV injection."
     },
     {
-      icon: <Bot className="w-4 h-4 text-purple-400" />,
+      icon: <Bot className="w-4 h-4" />,
       title: "AI Voice Mock Interviewer",
-      badge: "Web Speech API",
-      desc: "Generates tailored multi-round interview questions targeting your specific GitHub projects with speech synthesis & STAR scoring."
+      badge: "Speech API",
+      desc: "Generates tailored multi-round interview questions targeting your specific GitHub projects with STAR scoring."
     },
     {
-      icon: <FileText className="w-4 h-4 text-indigo-400" />,
+      icon: <FileText className="w-4 h-4" />,
       title: "Classic ATS Resume Studio",
       badge: "Export Ready",
-      desc: "Builds clean single-column machine-readable resumes with bullet points quantified by impact metrics, latency, and throughput."
+      desc: "Builds clean single-column machine-readable resumes with bullet points quantified by impact metrics."
     }
   ];
 
   const systemSpecs = [
-    { label: "Platform Version", value: "Reset Path v3.4 Enterprise SaaS" },
-    { label: "GitHub Ingestion API", value: "REST v3 + Public Commit Analyzer" },
-    { label: "ATS Filter Algorithm", value: "Semantic & Exact Match Keyword Density" },
-    { label: "Privacy Standard", value: "100% Client-Safe, Zero Credentials Stored" },
-    { label: "Interview Engine", value: "Targeted Project Defense & Rubric Evaluation" },
-    { label: "Export Formats", value: "Standard ATS Markdown, Clean Print PDF" }
+    { label: "Platform Version", value: "Reset Path v3.4" },
+    { label: "GitHub Ingestion API", value: "REST v3 Public Analyzer" },
+    { label: "ATS Filter Algorithm", value: "Semantic & Exact Keyword Match" },
+    { label: "Privacy Standard", value: "Client-Safe, Zero Tokens Stored" },
+    { label: "Interview Engine", value: "Project Defense & Rubric Scoring" },
+    { label: "Export Formats", value: "ATS Markdown & Print PDF" }
   ];
 
   return (
     <>
-      {/* Floating SaaS Widget Button (Command Pill) */}
+      {/* Minimal Floating Guide Button */}
       <button
+        type="button"
         onClick={() => setIsOpen(true)}
-        aria-label="About Reset Path & Quick Guide"
-        className={`fixed right-4 md:right-6 bottom-6 md:bottom-7 z-40 h-13 px-4 md:px-5 rounded-full flex items-center gap-3 shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 group border backdrop-blur-xl ${
+        aria-label="Quick Guide"
+        className={`fixed right-4 sm:right-6 bottom-4 sm:bottom-6 z-40 px-3.5 py-2 rounded-lg flex items-center gap-2 text-xs font-semibold border transition-all duration-200 shadow-sm ${
           isLight
-            ? "bg-white/95 text-slate-900 border-slate-200/90 shadow-slate-300/50 hover:border-indigo-400"
-            : "bg-slate-950/95 text-white border-slate-800/90 shadow-black/80 hover:border-indigo-500/60"
+            ? "bg-white text-[#183B2B] border-[#DDEBE1] hover:bg-[#F4FAF6] hover:border-[#BBE7C9]"
+            : "bg-[#141C30] text-[#F8FAFC] border-[#29334D] hover:bg-[#1A243D] hover:border-[#6366F1]/60"
         }`}
-        style={{ minWidth: "190px" }}
       >
-        {/* Pulsing indicator */}
-        <div className="relative shrink-0">
-          <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-          </span>
-          <div
-            className={`w-8 h-8 rounded-full flex items-center justify-center transition-transform group-hover:rotate-12 ${
-              isLight
-                ? "bg-slate-100 text-indigo-600 border border-slate-200"
-                : "bg-slate-900 text-indigo-400 border border-slate-800"
-            }`}
-          >
-            <Sparkles className="w-4 h-4" />
-          </div>
-        </div>
-
-        {/* Text */}
-        <div className="flex flex-col text-left">
-          <span className="text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5">
-            About Reset Path
-          </span>
-          <span
-            className={`text-[10px] font-semibold flex items-center gap-1 ${
-              isLight ? "text-slate-500" : "text-slate-400"
-            }`}
-          >
-            <span>SaaS Overview</span>
-            <span>•</span>
-            <span className="text-emerald-500">v3.4</span>
-          </span>
-        </div>
+        <HelpCircle className={`w-4 h-4 ${isLight ? "text-[#39865A]" : "text-[#60A5FA]"}`} />
+        <span>Quick Guide</span>
       </button>
 
-      {/* Pop Modal */}
+      {/* Modal */}
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
+        <div
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fadeIn"
+        >
           <div
-            className={`w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border transition-all shadow-2xl overflow-hidden ${
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label="About Reset Path"
+            className={`w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-xl border transition-all shadow-lg ${
               isLight
-                ? "bg-white text-slate-900 border-slate-200 shadow-slate-300/60"
-                : "bg-slate-950 text-slate-100 border-slate-800 shadow-black/90"
+                ? "bg-white text-[#183B2B] border-[#DDEBE1]"
+                : "bg-[#141C30] text-[#F8FAFC] border-[#29334D]"
             }`}
           >
-            {/* Top Multi-Color Accent Line */}
-            <div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-indigo-500 to-pink-500" />
-
-            <div className="p-6 md:p-8 space-y-6">
-              {/* Modal Header */}
-              <div className="flex items-center justify-between pb-4 border-b border-inherit">
-                <div className="flex items-center gap-3">
-                  <div
-                    className={`w-10 h-10 rounded-2xl flex items-center justify-center shadow-md ${
-                      isLight
-                        ? "bg-indigo-50 text-indigo-600 border border-indigo-200"
-                        : "bg-indigo-950/80 text-indigo-400 border border-indigo-800/60"
-                    }`}
-                  >
-                    <Activity className="w-5 h-5" />
+            <div className="p-6 space-y-5">
+              {/* Header */}
+              <div
+                className={`flex items-center justify-between pb-4 border-b ${
+                  isLight ? "border-[#DDEBE1]" : "border-[#29334D]"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-lg font-semibold tracking-tight">About Reset Path</h3>
+                    <span
+                      className={`text-[11px] font-medium px-2 py-0.5 rounded-md ${
+                        isLight
+                          ? "bg-[#D1FAE5] text-[#183B2B]"
+                          : "bg-[#6366F1]/20 text-[#A78BFA]"
+                      }`}
+                    >
+                      v3.4
+                    </span>
                   </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h3 className="text-lg md:text-xl font-extrabold tracking-tight">
-                        About Reset Path
-                      </h3>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold">
-                        v3.4 LIVE
-                      </span>
-                    </div>
-                    <p className={`text-xs ${isLight ? "text-slate-500" : "text-slate-400"}`}>
-                      Autonomous AI Career Acceleration &amp; Screening Telemetry Platform
-                    </p>
-                  </div>
+                  <p className={`text-xs mt-0.5 ${isLight ? "text-[#607568]" : "text-[#94A3B8]"}`}>
+                    GitHub-powered CV rebuilding and interview preparation platform
+                  </p>
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => setIsOpen(false)}
-                  className={`p-2 rounded-xl transition-all ${
-                    isLight ? "hover:bg-slate-100 text-slate-500" : "hover:bg-slate-800 text-slate-400"
+                  aria-label="Close guide"
+                  className={`p-1.5 rounded-lg transition-colors ${
+                    isLight
+                      ? "hover:bg-[#F4FAF6] text-[#607568]"
+                      : "hover:bg-[#1A243D] text-[#94A3B8]"
                   }`}
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Segmented Tab Navigation */}
+              {/* Segmented Tabs */}
               <div
-                className={`flex rounded-2xl p-1 border ${
-                  isLight ? "bg-slate-100 border-slate-200" : "bg-slate-900 border-slate-800"
+                className={`flex rounded-lg p-1 border ${
+                  isLight ? "bg-[#F4FAF6] border-[#DDEBE1]" : "bg-[#0B1020] border-[#29334D]"
                 }`}
               >
-                <button
-                  onClick={() => setActiveTab("architecture")}
-                  className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 ${
-                    activeTab === "architecture"
-                      ? isLight
-                        ? "bg-white text-slate-900 shadow-sm"
-                        : "bg-indigo-600 text-white shadow-md"
-                      : isLight
-                      ? "text-slate-600 hover:text-slate-900"
-                      : "text-slate-400 hover:text-white"
-                  }`}
-                >
-                  <Layers className="w-3.5 h-3.5" />
-                  Core Architecture
-                </button>
-                <button
-                  onClick={() => setActiveTab("pipeline")}
-                  className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 ${
-                    activeTab === "pipeline"
-                      ? isLight
-                        ? "bg-white text-slate-900 shadow-sm"
-                        : "bg-indigo-600 text-white shadow-md"
-                      : isLight
-                      ? "text-slate-600 hover:text-slate-900"
-                      : "text-slate-400 hover:text-white"
-                  }`}
-                >
-                  <Cpu className="w-3.5 h-3.5" />
-                  4-Step Pipeline
-                </button>
-                <button
-                  onClick={() => setActiveTab("specs")}
-                  className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 ${
-                    activeTab === "specs"
-                      ? isLight
-                        ? "bg-white text-slate-900 shadow-sm"
-                        : "bg-indigo-600 text-white shadow-md"
-                      : isLight
-                      ? "text-slate-600 hover:text-slate-900"
-                      : "text-slate-400 hover:text-white"
-                  }`}
-                >
-                  <Terminal className="w-3.5 h-3.5" />
-                  Platform Specs
-                </button>
+                {[
+                  { id: "architecture", label: "Core Features", icon: <Layers className="w-3.5 h-3.5" /> },
+                  { id: "pipeline", label: "4-Step Process", icon: <Cpu className="w-3.5 h-3.5" /> },
+                  { id: "specs", label: "Specifications", icon: <Terminal className="w-3.5 h-3.5" /> }
+                ].map((tab) => {
+                  const active = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveTab(tab.id as typeof activeTab)}
+                      className={`flex-1 py-1.5 px-3 text-xs font-medium rounded-md transition-all duration-150 flex items-center justify-center gap-1.5 ${
+                        active
+                          ? isLight
+                            ? "bg-white text-[#183B2B] shadow-xs border border-[#DDEBE1] font-semibold"
+                            : "bg-[#6366F1] text-white font-semibold"
+                          : isLight
+                          ? "text-[#607568] hover:text-[#183B2B]"
+                          : "text-[#94A3B8] hover:text-[#F8FAFC]"
+                      }`}
+                    >
+                      {tab.icon}
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
               </div>
 
-              {/* Tab 1: Core Architecture */}
+              {/* Tab 1 */}
               {activeTab === "architecture" && (
                 <div className="space-y-4 animate-fadeIn">
                   <div
-                    className={`p-4 rounded-2xl border text-xs leading-relaxed ${
+                    className={`p-4 rounded-xl border text-xs leading-relaxed ${
                       isLight
-                        ? "bg-slate-50 border-slate-200 text-slate-800"
-                        : "bg-slate-900/60 border-slate-800 text-slate-300"
+                        ? "bg-[#F4FAF6] border-[#DDEBE1] text-[#183B2B]"
+                        : "bg-[#0B1020] border-[#29334D] text-[#CBD5E1]"
                     }`}
                   >
-                    <p className="font-bold text-sm text-indigo-400 mb-1">
-                      Reverse-Engineering Software Engineering Hiring
+                    <p className="font-semibold text-sm mb-1">
+                      Built Around Real Engineering Work
                     </p>
-                    <p>
-                      <strong>Reset Path</strong> benchmarks candidate codebases against the real engineering bars of world-class tech firms. By indexing public GitHub repositories, simulating enterprise ATS screening parsers, and conducting AI mock interviews, Reset Path transforms passive projects into quantified, interview-ready career assets.
+                    <p className={isLight ? "text-[#607568]" : "text-[#94A3B8]"}>
+                      Reset Path benchmarks your public GitHub repositories against target company
+                      engineering expectations, simulates ATS screening, and prepares tailored STAR
+                      talking points for interviews.
                     </p>
                   </div>
 
@@ -269,26 +230,30 @@ export default function QuickGuideModal() {
                     {engineFeatures.map((f, idx) => (
                       <div
                         key={idx}
-                        className={`p-3.5 rounded-2xl border space-y-1.5 transition-all ${
+                        className={`p-3.5 rounded-xl border space-y-1.5 ${
                           isLight
-                            ? "bg-white border-slate-200 shadow-2xs hover:border-indigo-300"
-                            : "bg-slate-900/60 border-slate-800 hover:border-slate-700"
+                            ? "bg-white border-[#DDEBE1]"
+                            : "bg-[#0B1020] border-[#29334D]"
                         }`}
                       >
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <div className={`p-1.5 rounded-lg ${isLight ? "bg-slate-100" : "bg-slate-800"}`}>
+                            <span className={isLight ? "text-[#39865A]" : "text-[#60A5FA]"}>
                               {f.icon}
-                            </div>
-                            <span className="font-bold text-xs">{f.title}</span>
+                            </span>
+                            <span className="font-semibold text-xs">{f.title}</span>
                           </div>
-                          <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded border ${
-                            isLight ? "bg-slate-100 text-slate-600 border-slate-200" : "bg-slate-800 text-slate-400 border-slate-700"
-                          }`}>
+                          <span
+                            className={`text-[10px] font-medium px-2 py-0.5 rounded-md ${
+                              isLight
+                                ? "bg-[#D1FAE5] text-[#183B2B]"
+                                : "bg-[#141C30] text-[#94A3B8] border border-[#29334D]"
+                            }`}
+                          >
                             {f.badge}
                           </span>
                         </div>
-                        <p className={`text-[11px] leading-relaxed ${isLight ? "text-slate-600" : "text-slate-400"}`}>
+                        <p className={`text-xs leading-relaxed ${isLight ? "text-[#607568]" : "text-[#94A3B8]"}`}>
                           {f.desc}
                         </p>
                       </div>
@@ -297,37 +262,41 @@ export default function QuickGuideModal() {
                 </div>
               )}
 
-              {/* Tab 2: 4-Step Pipeline */}
+              {/* Tab 2 */}
               {activeTab === "pipeline" && (
-                <div className="space-y-3 animate-fadeIn">
+                <div className="space-y-2.5 animate-fadeIn">
                   {pipelineSteps.map((s, idx) => (
                     <div
                       key={idx}
-                      className={`p-3.5 rounded-2xl border flex items-start gap-3.5 transition-all ${
+                      className={`p-3.5 rounded-xl border flex items-start gap-3 ${
                         isLight
-                          ? "bg-slate-50 border-slate-200 hover:bg-white"
-                          : "bg-slate-900/60 border-slate-800 hover:bg-slate-900"
+                          ? "bg-[#F4FAF6] border-[#DDEBE1]"
+                          : "bg-[#0B1020] border-[#29334D]"
                       }`}
                     >
                       <div
-                        className={`shrink-0 w-8 h-8 rounded-xl flex items-center justify-center font-mono font-bold text-xs ${
+                        className={`shrink-0 w-8 h-8 rounded-lg flex items-center justify-center font-mono font-semibold text-xs border ${
                           isLight
-                            ? "bg-white text-indigo-700 border border-slate-200 shadow-2xs"
-                            : "bg-slate-800 text-indigo-300 border border-slate-700"
+                            ? "bg-white text-[#39865A] border-[#DDEBE1]"
+                            : "bg-[#141C30] text-[#60A5FA] border-[#29334D]"
                         }`}
                       >
                         {s.step}
                       </div>
                       <div className="space-y-1 text-xs min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <div className="font-bold truncate">{s.title}</div>
-                          <span className={`text-[10px] font-mono px-2 py-0.5 rounded border shrink-0 ${
-                            isLight ? "bg-indigo-50 text-indigo-700 border-indigo-200" : "bg-indigo-950 text-indigo-300 border-indigo-800"
-                          }`}>
+                          <div className="font-semibold truncate">{s.title}</div>
+                          <span
+                            className={`text-[10px] font-medium px-2 py-0.5 rounded-md shrink-0 ${
+                              isLight
+                                ? "bg-[#D1FAE5] text-[#183B2B]"
+                                : "bg-[#6366F1]/20 text-[#A78BFA]"
+                            }`}
+                          >
                             {s.tag}
                           </span>
                         </div>
-                        <p className={`leading-relaxed ${isLight ? "text-slate-600" : "text-slate-400"}`}>
+                        <p className={`leading-relaxed ${isLight ? "text-[#607568]" : "text-[#94A3B8]"}`}>
                           {s.desc}
                         </p>
                       </div>
@@ -336,22 +305,26 @@ export default function QuickGuideModal() {
                 </div>
               )}
 
-              {/* Tab 3: Platform Specs */}
+              {/* Tab 3 */}
               {activeTab === "specs" && (
-                <div className="space-y-4 animate-fadeIn">
+                <div className="space-y-3 animate-fadeIn">
                   <div
-                    className={`rounded-2xl border overflow-hidden ${
-                      isLight ? "border-slate-200 bg-white" : "border-slate-800 bg-slate-900/60"
+                    className={`rounded-xl border overflow-hidden ${
+                      isLight ? "border-[#DDEBE1] bg-white" : "border-[#29334D] bg-[#0B1020]"
                     }`}
                   >
                     <table className="w-full text-left text-xs">
-                      <tbody className={`divide-y ${isLight ? "divide-slate-100" : "divide-slate-800"}`}>
+                      <tbody className={`divide-y ${isLight ? "divide-[#DDEBE1]" : "divide-[#29334D]"}`}>
                         {systemSpecs.map((spec, idx) => (
-                          <tr key={idx} className={isLight ? "hover:bg-slate-50" : "hover:bg-slate-800/40"}>
-                            <td className={`p-3 font-semibold ${isLight ? "text-slate-500" : "text-slate-400"}`}>
+                          <tr key={idx}>
+                            <td className={`p-3 font-medium ${isLight ? "text-[#607568]" : "text-[#94A3B8]"}`}>
                               {spec.label}
                             </td>
-                            <td className="p-3 font-mono font-bold text-right text-indigo-400">
+                            <td
+                              className={`p-3 font-medium text-right ${
+                                isLight ? "text-[#183B2B]" : "text-[#60A5FA]"
+                              }`}
+                            >
                               {spec.value}
                             </td>
                           </tr>
@@ -361,25 +334,32 @@ export default function QuickGuideModal() {
                   </div>
 
                   <div
-                    className={`p-3.5 rounded-2xl border text-xs flex items-center gap-2.5 ${
-                      isLight ? "bg-emerald-50 border-emerald-200 text-emerald-950" : "bg-emerald-950/30 border-emerald-800/50 text-emerald-200"
+                    className={`p-3.5 rounded-xl border text-xs flex items-center gap-2.5 ${
+                      isLight
+                        ? "bg-[#D1FAE5]/60 border-[#BBE7C9] text-[#183B2B]"
+                        : "bg-[#6366F1]/10 border-[#6366F1]/30 text-[#CBD5E1]"
                     }`}
                   >
-                    <Lock className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <Lock className={`w-4 h-4 shrink-0 ${isLight ? "text-[#39865A]" : "text-[#A78BFA]"}`} />
                     <span>
-                      Zero GitHub Token or private key required. Only public repositories and commit logs are queried.
+                      No GitHub tokens or passwords required. Only public profile and repository data are analyzed.
                     </span>
                   </div>
                 </div>
               )}
 
-              {/* Modal Footer */}
-              <div className="pt-2">
+              {/* Footer */}
+              <div className="pt-1">
                 <button
+                  type="button"
                   onClick={() => setIsOpen(false)}
-                  className="w-full py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 text-white shadow-lg hover:opacity-95 transition-all"
+                  className={`w-full py-2.5 rounded-lg font-semibold text-xs transition-colors duration-200 ${
+                    isLight
+                      ? "bg-[#39865A] hover:bg-[#2F714B] text-white"
+                      : "bg-[#6366F1] hover:bg-[#5558E6] text-white"
+                  }`}
                 >
-                  Explore Reset Path Dashboard &rarr;
+                  Close Guide
                 </button>
               </div>
             </div>

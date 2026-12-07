@@ -1,7 +1,6 @@
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import VideoBackground from "@/components/VideoBackground";
 import QuickGuideModal from "@/components/QuickGuideModal";
 
 export const metadata = {
@@ -24,25 +23,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark">
-      <body className="font-sans antialiased relative">
+      <body className="font-sans antialiased relative min-h-screen">
         <ThemeProvider>
-          {/* Full-screen video background — clearly visible and responsive to theme */}
-          <VideoBackground />
-
-          {/* Ambient glow orbs */}
-          <div
-            className="fixed top-0 left-1/4 -z-10 w-[600px] h-[600px] rounded-full blur-[140px] pointer-events-none transition-colors duration-1000"
-            style={{ background: "var(--glow-top)" }}
-          />
-          <div
-            className="fixed bottom-0 right-1/4 -z-10 w-[600px] h-[600px] rounded-full blur-[140px] pointer-events-none transition-colors duration-1000"
-            style={{ background: "var(--glow-bottom)" }}
-          />
-
           <Navbar />
-          <main className="min-h-[calc(100vh-65px)]">{children}</main>
-
-          {/* Floating 'How to Use' Pop Guide on the Right */}
+          <main className="min-h-[calc(100vh-64px)]">{children}</main>
           <QuickGuideModal />
         </ThemeProvider>
       </body>
