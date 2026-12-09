@@ -37,6 +37,8 @@ class Settings(BaseSettings):
 
     # Embeddings & RAG
     embedding_model: str = Field(default="BAAI/bge-small-en-v1.5")
+    preload_bge: bool = Field(default=True)
+    cors_origin_regex: str = Field(default="")
 
     # Security & Limits
     secret_key: str = Field(default="dev-only-secret-change-in-production")

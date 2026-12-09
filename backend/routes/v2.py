@@ -302,7 +302,11 @@ async def stream_run_v2(
                 break
             await asyncio.sleep(0.4)
 
-    return StreamingResponse(event_generator(), media_type="text/event-stream")
+    return StreamingResponse(
+        event_generator(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
 
 
 @router.get("/reports/shared/{share_token}")
