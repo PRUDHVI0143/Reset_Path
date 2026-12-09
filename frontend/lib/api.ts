@@ -1,5 +1,7 @@
 // Robust API client with automatic Vercel serverless route fallback and localStorage resilience
 
+import { authHeaders, mapV2ReportToCareerView } from "./v2-api";
+
 const RAW_API_URL = process.env.NEXT_PUBLIC_API_URL || "";
 
 // If on client side in browser and on Vercel (or no external API is specified), use relative /api
@@ -176,6 +178,26 @@ export async function fetchCareerAnalysisById(id: string) {
     } catch (err) {
       // Continue to next URL
     }
+  }
+
+  // 3. Fallback to FastAPI /api/v2/reports/{id}
+  const v2Base = (RAW_API_URL || "http://localhost:8000").replace(/\/+$/, "");
+  try {
+    const v2Res = await fetch(`${v2Base}/api/v2/reports/${id}`, {
+      headers: await authHeaders(),
+    });
+    if (v2Res.ok) {
+      const v2Json = await v2Res.json();
+      const mapped = mapV2ReportToCareerView(v2Json);
+      if (typeof window !== "undefined") {
+        try {
+          localStorage.setItem(`career_analysis_${id}`, JSON.stringify(mapped));
+        } catch (e) {}
+      }
+      return mapped;
+    }
+  } catch (err) {
+    // Continue to error
   }
 
   throw new Error("Failed to fetch career analysis");

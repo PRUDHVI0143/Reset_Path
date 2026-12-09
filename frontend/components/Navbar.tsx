@@ -1,17 +1,43 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { Sparkles, History, Sun, Moon } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { Sparkles, History, Sun, Moon, LayoutDashboard, MessageSquareCode, Compass, FileCode2, LogIn, LogOut } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
+import { createClient } from "@/utils/supabase/client";
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const pathname = usePathname();
+  const router = useRouter();
   const isLight = theme === "light";
+  const [userEmail, setUserEmail] = useState<string | null>(null);
 
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data }) => {
+      setUserEmail(data.user?.email ?? null);
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUserEmail(session?.user?.email ?? null);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  const handleSignOut = async () => {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    setUserEmail(null);
+    router.refresh();
+  };
+
+  const isDashboardActive = pathname === "/dashboard";
   const isRebuildActive = pathname === "/" || pathname.startsWith("/career");
+  const isEvidenceActive = pathname.startsWith("/evidence");
+  const isProjectChatActive = pathname.startsWith("/project-chat");
+  const isCoachActive = pathname.startsWith("/coach");
   const isHistoryActive = pathname.startsWith("/history");
 
   return (
@@ -55,54 +81,34 @@ export default function Navbar() {
           </Link>
 
           {/* Navigation + Theme Toggle */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            <Link
-              href="/"
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium border transition-all duration-200 ${
-                isRebuildActive
-                  ? isLight
-                    ? "bg-[#D1FAE5] border-[#BBE7C9] text-[#183B2B] font-semibold"
-                    : "bg-[#6366F1]/15 border-[#6366F1]/40 text-[#F8FAFC] font-semibold"
-                  : isLight
-                  ? "border-transparent text-[#607568] hover:bg-[#ECF7F0] hover:text-[#183B2B]"
-                  : "border-transparent text-[#94A3B8] hover:bg-[#141C30] hover:text-[#F8FAFC]"
-              }`}
-            >
-              <Sparkles
-                className={`w-4 h-4 ${
-                  isRebuildActive
+          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto">
+            {[
+              { href: "/dashboard", label: "Dashboard", active: isDashboardActive, icon: <LayoutDashboard className="w-3.5 h-3.5" /> },
+              { href: "/", label: "Rebuild CV", active: isRebuildActive, icon: <Sparkles className="w-3.5 h-3.5" /> },
+              { href: "/evidence", label: "Evidence", active: isEvidenceActive, icon: <FileCode2 className="w-3.5 h-3.5" /> },
+              { href: "/project-chat", label: "Project Chat", active: isProjectChatActive, icon: <MessageSquareCode className="w-3.5 h-3.5" /> },
+              { href: "/coach", label: "Coach", active: isCoachActive, icon: <Compass className="w-3.5 h-3.5" /> },
+              { href: "/history", label: "History", active: isHistoryActive, icon: <History className="w-3.5 h-3.5" /> },
+            ].map((nav) => (
+              <Link
+                key={nav.href}
+                href={nav.href}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border transition-all duration-200 shrink-0 ${
+                  nav.active
                     ? isLight
-                      ? "text-[#39865A]"
-                      : "text-[#A78BFA]"
-                    : "opacity-75"
+                      ? "bg-[#D1FAE5] border-[#BBE7C9] text-[#183B2B] font-semibold"
+                      : "bg-[#6366F1]/15 border-[#6366F1]/40 text-[#F8FAFC] font-semibold"
+                    : isLight
+                    ? "border-transparent text-[#607568] hover:bg-[#ECF7F0] hover:text-[#183B2B]"
+                    : "border-transparent text-[#94A3B8] hover:bg-[#141C30] hover:text-[#F8FAFC]"
                 }`}
-              />
-              <span>Rebuild CV</span>
-            </Link>
-
-            <Link
-              href="/history"
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium border transition-all duration-200 ${
-                isHistoryActive
-                  ? isLight
-                    ? "bg-[#D1FAE5] border-[#BBE7C9] text-[#183B2B] font-semibold"
-                    : "bg-[#6366F1]/15 border-[#6366F1]/40 text-[#F8FAFC] font-semibold"
-                  : isLight
-                  ? "border-transparent text-[#607568] hover:bg-[#ECF7F0] hover:text-[#183B2B]"
-                  : "border-transparent text-[#94A3B8] hover:bg-[#141C30] hover:text-[#F8FAFC]"
-              }`}
-            >
-              <History
-                className={`w-4 h-4 ${
-                  isHistoryActive
-                    ? isLight
-                      ? "text-[#39865A]"
-                      : "text-[#60A5FA]"
-                    : "opacity-75"
-                }`}
-              />
-              <span className="hidden xs:inline sm:inline">History</span>
-            </Link>
+              >
+                <span className={nav.active ? (isLight ? "text-[#39865A]" : "text-[#60A5FA]") : "opacity-75"}>
+                  {nav.icon}
+                </span>
+                <span className="hidden md:inline">{nav.label}</span>
+              </Link>
+            ))}
 
             <div
               className={`h-5 w-px mx-0.5 ${
@@ -129,6 +135,34 @@ export default function Navbar() {
                 </>
               )}
             </button>
+
+            {userEmail ? (
+              <button
+                type="button"
+                onClick={handleSignOut}
+                title={`Signed in as ${userEmail} — Click to sign out`}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                  isLight
+                    ? "bg-[#F4FAF6] border-[#DDEBE1] text-[#183B2B] hover:bg-[#D1FAE5]"
+                    : "bg-[#141C30] border-[#29334D] text-[#CBD5E1] hover:border-[#6366F1]"
+                }`}
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span className="hidden lg:inline">Sign Out</span>
+              </button>
+            ) : (
+              <Link
+                href="/auth/login"
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                  isLight
+                    ? "bg-[#F4FAF6] border-[#DDEBE1] text-[#183B2B] hover:bg-[#D1FAE5]"
+                    : "bg-[#141C30] border-[#29334D] text-[#CBD5E1] hover:border-[#6366F1]"
+                }`}
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Sign In</span>
+              </Link>
+            )}
           </div>
         </div>
       </nav>

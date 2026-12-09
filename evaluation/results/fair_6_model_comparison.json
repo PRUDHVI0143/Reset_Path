@@ -1,0 +1,83 @@
+{
+  "samples_evaluated": 15,
+  "embedding_model": "neural:BAAI/bge-small-en-v1.5",
+  "llm_models_used": [
+    "gemini/gemini-2.5-flash"
+  ],
+  "total_tokens": 3927,
+  "total_estimated_cost_usd": 0.000709,
+  "models": {
+    "Model_A_Keyword": {
+      "macro_precision": 0.4667,
+      "macro_recall": 0.3667,
+      "macro_f1": 0.3978,
+      "micro_precision": 0.4815,
+      "micro_recall": 0.3824,
+      "micro_f1": 0.4263,
+      "total_tp": 13,
+      "total_fp": 14,
+      "total_fn": 21,
+      "avg_latency_ms": 0.01
+    },
+    "Model_B_TFIDF": {
+      "macro_precision": 0.8,
+      "macro_recall": 0.4333,
+      "macro_f1": 0.5422,
+      "micro_precision": 0.9333,
+      "micro_recall": 0.4118,
+      "micro_f1": 0.5715,
+      "total_tp": 14,
+      "total_fp": 1,
+      "total_fn": 20,
+      "avg_latency_ms": 84.96
+    },
+    "Model_C_BGE_TopK": {
+      "macro_precision": 0.7333,
+      "macro_recall": 0.4333,
+      "macro_f1": 0.52,
+      "micro_precision": 0.8824,
+      "micro_recall": 0.4412,
+      "micro_f1": 0.5883,
+      "total_tp": 15,
+      "total_fp": 2,
+      "total_fn": 19,
+      "avg_latency_ms": 52.69
+    },
+    "Model_D_Standalone_LLM": {
+      "macro_precision": 0.9111,
+      "macro_recall": 0.9556,
+      "macro_f1": 0.9156,
+      "micro_precision": 0.8889,
+      "micro_recall": 0.9412,
+      "micro_f1": 0.9143,
+      "total_tp": 32,
+      "total_fp": 4,
+      "total_fn": 2,
+      "avg_latency_ms": 3083.57
+    },
+    "Model_E_Static_Evidence": {
+      "macro_precision": 1.0,
+      "macro_recall": 0.9778,
+      "macro_f1": 0.9867,
+      "micro_precision": 1.0,
+      "micro_recall": 0.9706,
+      "micro_f1": 0.9851,
+      "total_tp": 33,
+      "total_fp": 0,
+      "total_fn": 1,
+      "avg_latency_ms": 0.66
+    },
+    "Model_F_Agentic_Verified": {
+      "macro_precision": 0.9667,
+      "macro_recall": 1.0,
+      "macro_f1": 0.9778,
+      "micro_precision": 0.9714,
+      "micro_recall": 1.0,
+      "micro_f1": 0.9855,
+      "total_tp": 34,
+      "total_fp": 1,
+      "total_fn": 0,
+      "avg_latency_ms": 3084.24
+    }
+  }
+}

@@ -25,6 +25,9 @@ import {
   Loader2
 } from "lucide-react";
 import { analyzeCareerProfile, fetchCareerHistory } from "@/lib/api";
+import { startCareerAnalysisV2, subscribeToRunStream, fetchV2Report, mapV2ReportToCareerView, AgentRunState } from "@/lib/v2-api";
+import LiveAgentActivityPanel from "@/components/LiveAgentActivityPanel";
+import AiStatusBanner from "@/components/AiStatusBanner";
 import { useTheme } from "@/components/ThemeProvider";
 
 const PRESET_COMPANIES = [
@@ -59,6 +62,7 @@ export default function CareerInputPage() {
   const [showJdDrawer, setShowJdDrawer] = useState(false);
   const [showRoleMenu, setShowRoleMenu] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [liveRun, setLiveRun] = useState<AgentRunState | null>(null);
 
   const router = useRouter();
 
@@ -81,9 +85,57 @@ export default function CareerInputPage() {
     if (!githubUsername.trim() || !companyName.trim() || loading) return;
 
     setErrorMessage(null);
+    setLiveRun(null);
     setLoading(true);
     setCurrentStepIndex(0);
     setProgressPercent(15);
+
+    const cleanUser = githubUsername.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, "");
+
+    // Try v2 FastAPI LangGraph + SSE pipeline first
+    try {
+      const { run_id } = await startCareerAnalysisV2({
+        github_username: cleanUser,
+        company_name: companyName.trim(),
+        job_role: jobRole.trim(),
+        job_description: jobDescription.trim(),
+      });
+
+      setLiveRun({ id: run_id, status: "running", stages: [] });
+      await new Promise<void>((resolve, reject) => {
+        const unsub = subscribeToRunStream(
+          run_id,
+          (run) => {
+            setLiveRun(run);
+            if (run.status === "completed") {
+              unsub();
+              resolve();
+            } else if (run.status === "failed") {
+              unsub();
+              reject(new Error(run.error_message || "Agent workflow failed."));
+            }
+          },
+          (err) => {
+            unsub();
+            reject(err);
+          }
+        );
+      });
+      try {
+        const v2Rep = await fetchV2Report(run_id);
+        const mapped = mapV2ReportToCareerView(v2Rep);
+        if (typeof window !== "undefined") {
+          localStorage.setItem(`career_analysis_${run_id}`, JSON.stringify(mapped));
+        }
+      } catch {
+        // Fallback handled on detail page
+      }
+      router.push(`/career/${run_id}`);
+      return;
+    } catch {
+      // Fallback to Next.js serverless /api/career/analyze if FastAPI v2 backend is offline
+      setLiveRun(null);
+    }
 
     const stepInterval = setInterval(() => {
       setCurrentStepIndex((prev) => {
@@ -95,7 +147,7 @@ export default function CareerInputPage() {
 
     try {
       const data = await analyzeCareerProfile({
-        github_username: githubUsername.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, ""),
+        github_username: cleanUser,
         company_name: companyName.trim(),
         job_role: jobRole.trim(),
         job_description: jobDescription.trim()
@@ -133,7 +185,8 @@ export default function CareerInputPage() {
   const mutedText = isLight ? "text-[#607568]" : "text-[#94A3B8]";
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-24 space-y-12 animate-fadeIn">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-24 space-y-10 animate-fadeIn">
+      <AiStatusBanner />
       {/* 1. Hero Header */}
       <section className="text-center space-y-4 max-w-3xl mx-auto">
         <div
@@ -564,7 +617,9 @@ export default function CareerInputPage() {
           )}
 
           {/* Submit / Progress */}
-          {loading ? (
+          {loading && liveRun ? (
+            <LiveAgentActivityPanel stages={liveRun.stages} overallStatus={liveRun.status} />
+          ) : loading ? (
             <div
               className={`p-5 rounded-xl border space-y-4 animate-fadeIn ${
                 isLight

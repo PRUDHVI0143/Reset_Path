@@ -52,8 +52,8 @@ export default function TechStackMatchCard({
   const bonusMatched = overlapSummary.bonus_matched || [];
   const bonusMissing = overlapSummary.bonus_missing || [];
 
-  const matchScore = overlapSummary.match_percentage || (
-    mustHaves.length > 0 ? Math.round((criticalMatched.length / mustHaves.length) * 100) : 75
+  const matchScore = overlapSummary.match_percentage ?? (
+    mustHaves.length > 0 ? Math.round((criticalMatched.length / mustHaves.length) * 100) : 0
   );
 
   // Filtered lists based on search and tab

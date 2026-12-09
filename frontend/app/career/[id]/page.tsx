@@ -171,7 +171,7 @@ export default function CareerAnalysisDetailPage() {
   const github = result.github_profile || {};
   const companyName = data.company_name || result.company_intel?.company_name || "Target Company";
   const jobRole = data.job_role || result.company_intel?.job_role || "Full Stack Engineer";
-  const matchScore = result.match_score || 75;
+  const matchScore = result.match_score ?? 0;
   const skillMatrix = result.skill_matrix || [];
   const rounds = result.interview_rounds || [];
 
@@ -322,6 +322,18 @@ export default function CareerAnalysisDetailPage() {
             <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-white/20">
               Speech
             </span>
+          </button>
+
+          <button
+            onClick={() => router.push("/evidence")}
+            className={`px-3.5 py-2 rounded-lg text-xs font-medium flex items-center gap-1.5 border transition-colors duration-150 ${
+              isLight
+                ? "bg-white text-[#183B2B] border-[#DDEBE1] hover:bg-[#F4FAF6]"
+                : "bg-[#141C30] text-[#F8FAFC] border-[#29334D] hover:bg-[#1A243D]"
+            }`}
+          >
+            <Code2 className="w-3.5 h-3.5" />
+            <span>Evidence</span>
           </button>
 
           <button

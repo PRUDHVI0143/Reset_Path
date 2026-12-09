@@ -192,25 +192,8 @@ export async function fetchGitHubData(rawInput: string): Promise<GitHubProfile> 
     }
   }
 
-  // Fallback if user has no public repositories found
-  if (repos.length === 0) {
-    repos = [
-      {
-        name: `${username}-portfolio`,
-        description: `Full-stack application and engineering repository for @${username}`,
-        language: "TypeScript / Python",
-        stars: 3,
-        url: `https://github.com/${username}`
-      }
-    ];
-    detectedLanguages.add("TypeScript");
-    detectedLanguages.add("Python");
-  }
-
-  const primary_languages =
-    detectedLanguages.size > 0
-      ? Array.from(detectedLanguages)
-      : ["Python", "TypeScript", "JavaScript", "SQL"];
+  // Do not fabricate repositories or follower counts when none are found
+  const primary_languages = Array.from(detectedLanguages);
 
   return {
     username,
@@ -218,7 +201,7 @@ export async function fetchGitHubData(rawInput: string): Promise<GitHubProfile> 
     avatar_url,
     bio,
     public_repos: public_repos || repos.length,
-    followers: followers || 10,
+    followers,
     primary_languages,
     top_projects: repos.slice(0, 10)
   };
@@ -342,33 +325,40 @@ export function getCompanyIntelligence(companyName: string, jobRole: string): Co
   };
 }
 
-function checkTechMatch(tech: string, userLangs: string[], corpus: string): boolean {
-  const req = tech.toLowerCase();
-  const c = corpus.toLowerCase();
+function hasWholeToken(corpus: string, token: string): boolean {
+  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // Handle tokens with + or # (e.g. C++, C#) without breaking on \b
+  const regex = new RegExp(`(^|[^a-z0-9_+#.])${escaped}([^a-z0-9_+#]|$)`, "i");
+  return regex.test(corpus);
+}
 
-  if (c.includes(req)) return true;
+function checkTechMatch(tech: string, userLangs: string[], corpus: string): boolean {
+  const req = tech.toLowerCase().trim();
+  const combined = `${corpus} ${userLangs.join(" ")}`.toLowerCase();
+
+  if (hasWholeToken(combined, req)) return true;
 
   const mapping: Record<string, string[]> = {
-    python: ["python", "jupyter", "fastapi", "django", "flask", "ml", "anomaly"],
-    "pytorch / ml": ["python", "pytorch", "ml", "tensorflow", "anomaly", "dataset", "learning", "detection"],
-    "deep learning / transformers": ["python", "ml", "deep learning", "transformers", "detection", "nlp"],
-    "cuda / gpu programming": ["c++", "cuda", "gpu", "c"],
-    "c++": ["c++", "c"],
-    java: ["java", "kotlin", "android", "spring"],
-    "c#": ["c#", ".net", "csharp"],
+    python: ["python", "jupyter", "fastapi", "django", "flask"],
+    "pytorch / ml": ["pytorch", "tensorflow", "scikit-learn", "keras"],
+    "deep learning / transformers": ["transformers", "deep learning", "neural network", "nlp"],
+    "cuda / gpu programming": ["cuda", "cudnn", "triton", "opencl"],
+    "c++": ["c++", "cpp"],
+    java: ["java", "spring", "spring boot", "kotlin"],
+    "c#": ["c#", ".net", "csharp", "asp.net"],
     "go / golang": ["go", "golang"],
-    javascript: ["javascript", "js", "react", "node", "html", "web", "frontend"],
-    typescript: ["typescript", "ts", "javascript", "react", "nextjs"],
-    "react.js": ["react", "javascript", "typescript", "frontend", "web"],
-    "sql / databases": ["sql", "postgres", "mysql", "sqlite", "database"],
-    "aws cloud": ["aws", "cloud", "s3", "lambda", "ec2"],
-    "distributed systems": ["distributed", "microservice", "kafka", "redis", "concurrency"],
-    "system design": ["architecture", "design", "scalable", "microservices"]
+    javascript: ["javascript", "node.js", "nodejs", "react", "next.js"],
+    typescript: ["typescript", "tsx", "next.js"],
+    "react.js": ["react", "react.js", "reactjs", "next.js"],
+    "sql / databases": ["sql", "postgres", "postgresql", "mysql", "sqlite", "supabase"],
+    "aws cloud": ["aws", "s3", "lambda", "ec2", "ecs"],
+    "distributed systems": ["distributed", "microservice", "microservices", "kafka", "redis"],
+    "system design": ["system design", "architecture", "load balancing", "caching"]
   };
 
   for (const [key, aliases] of Object.entries(mapping)) {
-    if (req.includes(key) || key.includes(req)) {
-      if (aliases.some((alias) => c.includes(alias) || userLangs.some((ul) => ul.toLowerCase().includes(alias)))) {
+    if (req === key || req.includes(key)) {
+      if (aliases.some((alias) => hasWholeToken(combined, alias))) {
         return true;
       }
     }
@@ -415,7 +405,7 @@ export function generateCareerAnalysisResult(
     }
   }
 
-  // Scoring
+  // Deterministic scoring without artificial bonuses or random hash variance
   const critical_score = critical_matched.length * 10;
   const bonus_score = bonus_matched.length * 4;
   const repo_activity_score = Math.min(10, Math.floor(githubProfile.public_repos / 2));
@@ -429,12 +419,9 @@ export function generateCareerAnalysisResult(
     15;
 
   const raw_score = critical_score + bonus_score + github_activity_score;
-  const normalised = (raw_score / total_possible) * 100;
-  const normalised_with_base = normalised + 18;
-
-  // Hash variance for company uniqueness
-  const company_hash = (company_name.split("").reduce((acc, c) => acc + c.charCodeAt(0), 0) % 9) - 4;
-  const match_score = Math.min(94, Math.max(25, Math.round(normalised_with_base + company_hash)));
+  const match_score = user_repos.length === 0
+    ? 0
+    : Math.min(100, Math.max(0, Math.round((raw_score / total_possible) * 100)));
 
   let verdict_badge = "🔥 Strong Tech Stack Match";
   let fit_verdict = "";

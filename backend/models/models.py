@@ -123,3 +123,72 @@ class CareerAnalysis(Base):
 
     user = relationship("User", backref="career_analyses")
 
+
+class AgentRunV2(Base):
+    __tablename__ = "agent_runs_v2"
+
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    user_id = Column(String(36), nullable=False, default="anonymous", index=True)
+    status = Column(String(40), nullable=False, default="pending")
+    current_stage = Column(String(120), nullable=True)
+    stages_json = Column(Text, nullable=False, default="[]")
+    error_message = Column(Text, nullable=True)
+    report_id = Column(String(36), nullable=True)
+    started_at = Column(DateTime, default=datetime.utcnow)
+    completed_at = Column(DateTime, nullable=True)
+
+
+class AnalysisReportV2(Base):
+    __tablename__ = "analysis_reports_v2"
+
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    user_id = Column(String(36), nullable=False, default="anonymous", index=True)
+    github_username = Column(String(120), nullable=False)
+    company_name = Column(String(200), nullable=False)
+    job_role = Column(String(200), nullable=False)
+    alignment_score = Column(Float, nullable=False, default=0.0)
+    verified_skills_count = Column(Integer, nullable=False, default=0)
+    report_json = Column(Text, nullable=False)
+    share_token = Column(String(64), unique=True, nullable=True, index=True)
+    is_public = Column(Integer, nullable=False, default=0)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+
+class InterviewSessionV2(Base):
+    __tablename__ = "interview_sessions_v2"
+
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    user_id = Column(String(36), nullable=False, default="anonymous", index=True)
+    report_id = Column(String(36), nullable=True)
+    mode = Column(String(40), nullable=False, default="technical")
+    job_role = Column(String(200), nullable=False, default="Software Engineer")
+    state_json = Column(Text, nullable=False, default="{}")
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+
+class CodeChunkV2(Base):
+    __tablename__ = "code_chunks_v2"
+
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    user_id = Column(String(36), nullable=False, default="anonymous", index=True)
+    repo_name = Column(String(255), nullable=False, index=True)
+    file_path = Column(Text, nullable=False)
+    symbol_name = Column(String(255), nullable=False, default="module")
+    start_line = Column(Integer, nullable=False, default=1)
+    end_line = Column(Integer, nullable=False, default=1)
+    commit_sha = Column(String(64), nullable=False, default="")
+    chunk_text = Column(Text, nullable=False)
+    embedding_json = Column(Text, nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+
+class AIConversationV2(Base):
+    __tablename__ = "ai_conversations_v2"
+
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    user_id = Column(String(36), nullable=False, default="anonymous", index=True)
+    channel = Column(String(40), nullable=False)
+    messages_json = Column(Text, nullable=False, default="[]")
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+

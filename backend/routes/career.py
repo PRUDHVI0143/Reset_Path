@@ -68,6 +68,8 @@ async def get_career_history(
     query = select(CareerAnalysis).order_by(CareerAnalysis.created_at.desc())
     if current_user:
         query = query.where(CareerAnalysis.user_id == current_user.id)
+    else:
+        query = query.where(CareerAnalysis.user_id.is_(None))
 
     res = await db.execute(query.limit(20))
     items = res.scalars().all()
@@ -86,12 +88,18 @@ async def get_career_history(
 @router.get("/{id}", response_model=CareerAnalysisResponse)
 async def get_career_analysis_by_id(
     id: str,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: Optional[User] = Depends(get_current_user_optional),
 ):
     res = await db.execute(select(CareerAnalysis).where(CareerAnalysis.id == id))
     record = res.scalars().first()
     if not record:
         raise HTTPException(status_code=404, detail="Career analysis not found")
+    if record.user_id:
+        if not current_user:
+            raise HTTPException(status_code=401, detail="Authentication required")
+        if record.user_id != current_user.id:
+            raise HTTPException(status_code=403, detail="Not authorized to access this career analysis")
 
     try:
         parsed_result = json.loads(record.result_json)
@@ -112,12 +120,18 @@ async def get_career_analysis_by_id(
 @router.post("/{id}/export")
 async def export_career_analysis(
     id: str,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: Optional[User] = Depends(get_current_user_optional),
 ):
     res = await db.execute(select(CareerAnalysis).where(CareerAnalysis.id == id))
     record = res.scalars().first()
     if not record:
         raise HTTPException(status_code=404, detail="Career analysis not found")
+    if record.user_id:
+        if not current_user:
+            raise HTTPException(status_code=401, detail="Authentication required")
+        if record.user_id != current_user.id:
+            raise HTTPException(status_code=403, detail="Not authorized to export this career analysis")
 
     parsed_result = json.loads(record.result_json)
 

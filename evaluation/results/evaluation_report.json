@@ -1,0 +1,121 @@
+{
+  "total_samples": 100,
+  "validation": {
+    "split": "validation_30",
+    "dataset_size": 30,
+    "embedding_runtime_mode": "neural:BAAI/bge-small-en-v1.5",
+    "calibrated_bge_threshold": 0.58,
+    "model_d_llm_status": "skipped_missing_api_key",
+    "evidence_citation_validity_pct": 100.0,
+    "semantic_support_pct": 92.45,
+    "models": {
+      "Model_A_Keyword": {
+        "macro_precision": 0.3833,
+        "macro_recall": 0.3,
+        "macro_f1": 0.3267,
+        "micro_precision": 0.3913,
+        "micro_recall": 0.3333,
+        "micro_f1": 0.36,
+        "total_tp": 18,
+        "total_fp": 28,
+        "total_fn": 36,
+        "avg_latency_ms": 0.0084
+      },
+      "Model_B_TFIDF": {
+        "macro_precision": 0.6111,
+        "macro_recall": 0.35,
+        "macro_f1": 0.4289,
+        "micro_precision": 0.8,
+        "micro_recall": 0.3704,
+        "micro_f1": 0.5064,
+        "total_tp": 20,
+        "total_fp": 5,
+        "total_fn": 34,
+        "avg_latency_ms": 40.9952
+      },
+      "Model_C_BGE_Retrieval_TopK": {
+        "macro_precision": 0.5667,
+        "macro_recall": 0.3333,
+        "macro_f1": 0.4044,
+        "micro_precision": 0.8333,
+        "micro_recall": 0.3704,
+        "micro_f1": 0.5128,
+        "total_tp": 20,
+        "total_fp": 4,
+        "total_fn": 34,
+        "avg_latency_ms": 1.6123
+      },
+      "Model_E_Evidence": {
+        "macro_precision": 1.0,
+        "macro_recall": 0.9889,
+        "macro_f1": 0.9933,
+        "micro_precision": 1.0,
+        "micro_recall": 0.9815,
+        "micro_f1": 0.9907,
+        "total_tp": 53,
+        "total_fp": 0,
+        "total_fn": 1,
+        "avg_latency_ms": 0.1436
+      }
+    }
+  },
+  "frozen_test": {
+    "split": "frozen_test_70",
+    "dataset_size": 70,
+    "embedding_runtime_mode": "neural:BAAI/bge-small-en-v1.5",
+    "calibrated_bge_threshold": 0.58,
+    "model_d_llm_status": "skipped_missing_api_key",
+    "evidence_citation_validity_pct": 99.17,
+    "semantic_support_pct": 90.83,
+    "models": {
+      "Model_A_Keyword": {
+        "macro_precision": 0.3905,
+        "macro_recall": 0.3214,
+        "macro_f1": 0.3381,
+        "micro_precision": 0.4074,
+        "micro_recall": 0.3607,
+        "micro_f1": 0.3826,
+        "total_tp": 44,
+        "total_fp": 64,
+        "total_fn": 78,
+        "avg_latency_ms": 0.0089
+      },
+      "Model_B_TFIDF": {
+        "macro_precision": 0.6238,
+        "macro_recall": 0.3643,
+        "macro_f1": 0.4443,
+        "micro_precision": 0.8103,
+        "micro_recall": 0.3852,
+        "micro_f1": 0.5222,
+        "total_tp": 47,
+        "total_fp": 11,
+        "total_fn": 75,
+        "avg_latency_ms": 50.158
+      },
+      "Model_C_BGE_Retrieval_TopK": {
+        "macro_precision": 0.6143,
+        "macro_recall": 0.3571,
+        "macro_f1": 0.4376,
+        "micro_precision": 0.8704,
+        "micro_recall": 0.3852,
+        "micro_f1": 0.5341,
+        "total_tp": 47,
+        "total_fp": 7,
+        "total_fn": 75,
+        "avg_latency_ms": 10.8875
+      },
+      "Model_E_Evidence": {
+        "macro_precision": 1.0,
+        "macro_recall": 0.9881,
+        "macro_f1": 0.9924,
+        "micro_precision": 1.0,
+        "micro_recall": 0.9836,
+        "micro_f1": 0.9917,
+        "total_tp": 120,
+        "total_fp": 0,
+        "total_fn": 2,
+        "avg_latency_ms": 0.086
+      }
+    }
+  }
+}

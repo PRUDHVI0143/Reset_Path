@@ -87,20 +87,20 @@ export default function SkillRadarChart({ data, companyName }: SkillRadarChartPr
           <div className="flex items-center gap-1.5">
             <span
               className={`w-3 h-3 rounded-full ${
-                isLight ? "bg-emerald-600" : "bg-pink-500 shadow-sm shadow-pink-500/50"
+                isLight ? "bg-[#39865A]" : "bg-[#60A5FA]"
               }`}
             />
-            <span className={isLight ? "text-emerald-950" : "text-white"}>
+            <span className={isLight ? "text-[#183B2B]" : "text-[#F8FAFC]"}>
               Your Verified Level
             </span>
           </div>
           <div className="flex items-center gap-1.5">
             <span
               className={`w-3 h-3 rounded-full border-2 border-dashed ${
-                isLight ? "border-amber-600 bg-amber-100" : "border-indigo-400 bg-indigo-950"
+                isLight ? "border-[#607568] bg-[#D1FAE5]" : "border-[#A78BFA] bg-[#141C30]"
               }`}
             />
-            <span className={isLight ? "text-amber-900" : "text-slate-300"}>
+            <span className={isLight ? "text-[#607568]" : "text-[#94A3B8]"}>
               {companyName} Bar
             </span>
           </div>
@@ -162,16 +162,16 @@ export default function SkillRadarChart({ data, companyName }: SkillRadarChartPr
             <Radar
               name="Your Verified Level"
               dataKey="candidateScore"
-              stroke={isLight ? "#059669" : "#ec4899"}
-              fill={isLight ? "#10b981" : "#ec4899"}
-              fillOpacity={isLight ? 0.35 : 0.4}
+              stroke={isLight ? "#39865A" : "#60A5FA"}
+              fill={isLight ? "#BBE7C9" : "#60A5FA"}
+              fillOpacity={isLight ? 0.45 : 0.30}
             />
             {/* Company Target Bar Radar */}
             <Radar
               name={`${companyName} Bar`}
               dataKey="companyBar"
-              stroke={isLight ? "#d97706" : "#818cf8"}
-              fill={isLight ? "#f59e0b" : "#6366f1"}
+              stroke={isLight ? "#607568" : "#A78BFA"}
+              fill={isLight ? "#D1FAE5" : "#A78BFA"}
               fillOpacity={0.15}
               strokeDasharray="4 4"
             />

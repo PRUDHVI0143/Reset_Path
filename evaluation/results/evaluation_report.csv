@@ -1,0 +1,9 @@
+split,model,macro_precision,macro_recall,macro_f1,micro_precision,micro_recall,micro_f1,total_tp,total_fp,total_fn,avg_latency_ms
+validation_30,Model_A_Keyword,0.3833,0.3,0.3267,0.3913,0.3333,0.36,18,28,36,0.0084
+validation_30,Model_B_TFIDF,0.6111,0.35,0.4289,0.8,0.3704,0.5064,20,5,34,40.9952
+validation_30,Model_C_BGE_Retrieval_TopK,0.5667,0.3333,0.4044,0.8333,0.3704,0.5128,20,4,34,1.6123
+validation_30,Model_E_Evidence,1.0,0.9889,0.9933,1.0,0.9815,0.9907,53,0,1,0.1436
+frozen_test_70,Model_A_Keyword,0.3905,0.3214,0.3381,0.4074,0.3607,0.3826,44,64,78,0.0089
+frozen_test_70,Model_B_TFIDF,0.6238,0.3643,0.4443,0.8103,0.3852,0.5222,47,11,75,50.158
+frozen_test_70,Model_C_BGE_Retrieval_TopK,0.6143,0.3571,0.4376,0.8704,0.3852,0.5341,47,7,75,10.8875
+frozen_test_70,Model_E_Evidence,1.0,0.9881,0.9924,1.0,0.9836,0.9917,120,0,2,0.086

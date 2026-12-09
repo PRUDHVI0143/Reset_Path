@@ -1,0 +1,84 @@
+{
+  "samples_evaluated": 70,
+  "embedding_model": "neural:BAAI/bge-small-en-v1.5",
+  "llm_models_used": [
+    "gemini/gemini-2.5-flash",
+    "groq/openai/gpt-oss-20b"
+  ],
+  "total_tokens": 18852,
+  "total_estimated_cost_usd": 0.003719,
+  "models": {
+    "Model_A_Keyword": {
+      "macro_precision": 0.3905,
+      "macro_recall": 0.3214,
+      "macro_f1": 0.3381,
+      "micro_precision": 0.4074,
+      "micro_recall": 0.3607,
+      "micro_f1": 0.3826,
+      "total_tp": 44,
+      "total_fp": 64,
+      "total_fn": 78,
+      "avg_latency_ms": 0.01
+    },
+    "Model_B_TFIDF": {
+      "macro_precision": 0.6238,
+      "macro_recall": 0.3643,
+      "macro_f1": 0.4443,
+      "micro_precision": 0.8103,
+      "micro_recall": 0.3852,
+      "micro_f1": 0.5222,
+      "total_tp": 47,
+      "total_fp": 11,
+      "total_fn": 75,
+      "avg_latency_ms": 77.48
+    },
+    "Model_C_BGE_TopK": {
+      "macro_precision": 0.6143,
+      "macro_recall": 0.3571,
+      "macro_f1": 0.4376,
+      "micro_precision": 0.8704,
+      "micro_recall": 0.3852,
+      "micro_f1": 0.5341,
+      "total_tp": 47,
+      "total_fp": 7,
+      "total_fn": 75,
+      "avg_latency_ms": 29.7
+    },
+    "Model_D_Standalone_LLM": {
+      "macro_precision": 0.9333,
+      "macro_recall": 0.8762,
+      "macro_f1": 0.891,
+      "micro_precision": 0.9091,
+      "micro_recall": 0.9016,
+      "micro_f1": 0.9053,
+      "total_tp": 110,
+      "total_fp": 11,
+      "total_fn": 12,
+      "avg_latency_ms": 3825.46
+    },
+    "Model_E_Static_Evidence": {
+      "macro_precision": 0.9857,
+      "macro_recall": 0.9738,
+      "macro_f1": 0.9781,
+      "micro_precision": 1.0,
+      "micro_recall": 0.9754,
+      "micro_f1": 0.9875,
+      "total_tp": 119,
+      "total_fp": 0,
+      "total_fn": 3,
+      "avg_latency_ms": 0.44
+    },
+    "Model_F_Agentic_Verified": {
+      "macro_precision": 0.9357,
+      "macro_recall": 0.9429,
+      "macro_f1": 0.9381,
+      "micro_precision": 0.938,
+      "micro_recall": 0.9918,
+      "micro_f1": 0.9642,
+      "total_tp": 121,
+      "total_fp": 8,
+      "total_fn": 1,
+      "avg_latency_ms": 3825.9
+    }
+  }
+}

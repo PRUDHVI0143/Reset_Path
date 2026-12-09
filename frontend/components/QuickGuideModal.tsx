@@ -106,11 +106,10 @@ export default function QuickGuideModal() {
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label="Quick Guide"
-        className={`fixed right-4 sm:right-6 bottom-4 sm:bottom-6 z-40 px-3.5 py-2 rounded-lg flex items-center gap-2 text-xs font-semibold border transition-all duration-200 shadow-sm ${
-          isLight
+        className={`fixed right-4 sm:right-6 bottom-4 sm:bottom-6 z-40 px-3.5 py-2 rounded-lg flex items-center gap-2 text-xs font-semibold border transition-all duration-200 shadow-sm ${isLight
             ? "bg-white text-[#183B2B] border-[#DDEBE1] hover:bg-[#F4FAF6] hover:border-[#BBE7C9]"
             : "bg-[#141C30] text-[#F8FAFC] border-[#29334D] hover:bg-[#1A243D] hover:border-[#6366F1]/60"
-        }`}
+          }`}
       >
         <HelpCircle className={`w-4 h-4 ${isLight ? "text-[#39865A]" : "text-[#60A5FA]"}`} />
         <span>Quick Guide</span>
@@ -127,28 +126,25 @@ export default function QuickGuideModal() {
             role="dialog"
             aria-modal="true"
             aria-label="About Reset Path"
-            className={`w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-xl border transition-all shadow-lg ${
-              isLight
+            className={`w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-xl border transition-all shadow-lg ${isLight
                 ? "bg-white text-[#183B2B] border-[#DDEBE1]"
                 : "bg-[#141C30] text-[#F8FAFC] border-[#29334D]"
-            }`}
+              }`}
           >
             <div className="p-6 space-y-5">
               {/* Header */}
               <div
-                className={`flex items-center justify-between pb-4 border-b ${
-                  isLight ? "border-[#DDEBE1]" : "border-[#29334D]"
-                }`}
+                className={`flex items-center justify-between pb-4 border-b ${isLight ? "border-[#DDEBE1]" : "border-[#29334D]"
+                  }`}
               >
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-lg font-semibold tracking-tight">About Reset Path</h3>
                     <span
-                      className={`text-[11px] font-medium px-2 py-0.5 rounded-md ${
-                        isLight
+                      className={`text-[11px] font-medium px-2 py-0.5 rounded-md ${isLight
                           ? "bg-[#D1FAE5] text-[#183B2B]"
                           : "bg-[#6366F1]/20 text-[#A78BFA]"
-                      }`}
+                        }`}
                     >
                       v3.4
                     </span>
@@ -162,11 +158,10 @@ export default function QuickGuideModal() {
                   type="button"
                   onClick={() => setIsOpen(false)}
                   aria-label="Close guide"
-                  className={`p-1.5 rounded-lg transition-colors ${
-                    isLight
+                  className={`p-1.5 rounded-lg transition-colors ${isLight
                       ? "hover:bg-[#F4FAF6] text-[#607568]"
                       : "hover:bg-[#1A243D] text-[#94A3B8]"
-                  }`}
+                    }`}
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -174,9 +169,8 @@ export default function QuickGuideModal() {
 
               {/* Segmented Tabs */}
               <div
-                className={`flex rounded-lg p-1 border ${
-                  isLight ? "bg-[#F4FAF6] border-[#DDEBE1]" : "bg-[#0B1020] border-[#29334D]"
-                }`}
+                className={`flex rounded-lg p-1 border ${isLight ? "bg-[#F4FAF6] border-[#DDEBE1]" : "bg-[#0B1020] border-[#29334D]"
+                  }`}
               >
                 {[
                   { id: "architecture", label: "Core Features", icon: <Layers className="w-3.5 h-3.5" /> },
@@ -189,15 +183,14 @@ export default function QuickGuideModal() {
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveTab(tab.id as typeof activeTab)}
-                      className={`flex-1 py-1.5 px-3 text-xs font-medium rounded-md transition-all duration-150 flex items-center justify-center gap-1.5 ${
-                        active
+                      className={`flex-1 py-1.5 px-3 text-xs font-medium rounded-md transition-all duration-150 flex items-center justify-center gap-1.5 ${active
                           ? isLight
                             ? "bg-white text-[#183B2B] shadow-xs border border-[#DDEBE1] font-semibold"
                             : "bg-[#6366F1] text-white font-semibold"
                           : isLight
-                          ? "text-[#607568] hover:text-[#183B2B]"
-                          : "text-[#94A3B8] hover:text-[#F8FAFC]"
-                      }`}
+                            ? "text-[#607568] hover:text-[#183B2B]"
+                            : "text-[#94A3B8] hover:text-[#F8FAFC]"
+                        }`}
                     >
                       {tab.icon}
                       <span>{tab.label}</span>
@@ -210,11 +203,10 @@ export default function QuickGuideModal() {
               {activeTab === "architecture" && (
                 <div className="space-y-4 animate-fadeIn">
                   <div
-                    className={`p-4 rounded-xl border text-xs leading-relaxed ${
-                      isLight
+                    className={`p-4 rounded-xl border text-xs leading-relaxed ${isLight
                         ? "bg-[#F4FAF6] border-[#DDEBE1] text-[#183B2B]"
                         : "bg-[#0B1020] border-[#29334D] text-[#CBD5E1]"
-                    }`}
+                      }`}
                   >
                     <p className="font-semibold text-sm mb-1">
                       Built Around Real Engineering Work
@@ -230,11 +222,10 @@ export default function QuickGuideModal() {
                     {engineFeatures.map((f, idx) => (
                       <div
                         key={idx}
-                        className={`p-3.5 rounded-xl border space-y-1.5 ${
-                          isLight
+                        className={`p-3.5 rounded-xl border space-y-1.5 ${isLight
                             ? "bg-white border-[#DDEBE1]"
                             : "bg-[#0B1020] border-[#29334D]"
-                        }`}
+                          }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
@@ -244,11 +235,10 @@ export default function QuickGuideModal() {
                             <span className="font-semibold text-xs">{f.title}</span>
                           </div>
                           <span
-                            className={`text-[10px] font-medium px-2 py-0.5 rounded-md ${
-                              isLight
+                            className={`text-[10px] font-medium px-2 py-0.5 rounded-md ${isLight
                                 ? "bg-[#D1FAE5] text-[#183B2B]"
                                 : "bg-[#141C30] text-[#94A3B8] border border-[#29334D]"
-                            }`}
+                              }`}
                           >
                             {f.badge}
                           </span>
@@ -268,18 +258,16 @@ export default function QuickGuideModal() {
                   {pipelineSteps.map((s, idx) => (
                     <div
                       key={idx}
-                      className={`p-3.5 rounded-xl border flex items-start gap-3 ${
-                        isLight
+                      className={`p-3.5 rounded-xl border flex items-start gap-3 ${isLight
                           ? "bg-[#F4FAF6] border-[#DDEBE1]"
                           : "bg-[#0B1020] border-[#29334D]"
-                      }`}
+                        }`}
                     >
                       <div
-                        className={`shrink-0 w-8 h-8 rounded-lg flex items-center justify-center font-mono font-semibold text-xs border ${
-                          isLight
+                        className={`shrink-0 w-8 h-8 rounded-lg flex items-center justify-center font-mono font-semibold text-xs border ${isLight
                             ? "bg-white text-[#39865A] border-[#DDEBE1]"
                             : "bg-[#141C30] text-[#60A5FA] border-[#29334D]"
-                        }`}
+                          }`}
                       >
                         {s.step}
                       </div>
@@ -287,11 +275,10 @@ export default function QuickGuideModal() {
                         <div className="flex items-center justify-between gap-2">
                           <div className="font-semibold truncate">{s.title}</div>
                           <span
-                            className={`text-[10px] font-medium px-2 py-0.5 rounded-md shrink-0 ${
-                              isLight
+                            className={`text-[10px] font-medium px-2 py-0.5 rounded-md shrink-0 ${isLight
                                 ? "bg-[#D1FAE5] text-[#183B2B]"
                                 : "bg-[#6366F1]/20 text-[#A78BFA]"
-                            }`}
+                              }`}
                           >
                             {s.tag}
                           </span>
@@ -309,9 +296,8 @@ export default function QuickGuideModal() {
               {activeTab === "specs" && (
                 <div className="space-y-3 animate-fadeIn">
                   <div
-                    className={`rounded-xl border overflow-hidden ${
-                      isLight ? "border-[#DDEBE1] bg-white" : "border-[#29334D] bg-[#0B1020]"
-                    }`}
+                    className={`rounded-xl border overflow-hidden ${isLight ? "border-[#DDEBE1] bg-white" : "border-[#29334D] bg-[#0B1020]"
+                      }`}
                   >
                     <table className="w-full text-left text-xs">
                       <tbody className={`divide-y ${isLight ? "divide-[#DDEBE1]" : "divide-[#29334D]"}`}>
@@ -321,9 +307,8 @@ export default function QuickGuideModal() {
                               {spec.label}
                             </td>
                             <td
-                              className={`p-3 font-medium text-right ${
-                                isLight ? "text-[#183B2B]" : "text-[#60A5FA]"
-                              }`}
+                              className={`p-3 font-medium text-right ${isLight ? "text-[#183B2B]" : "text-[#60A5FA]"
+                                }`}
                             >
                               {spec.value}
                             </td>
@@ -334,11 +319,10 @@ export default function QuickGuideModal() {
                   </div>
 
                   <div
-                    className={`p-3.5 rounded-xl border text-xs flex items-center gap-2.5 ${
-                      isLight
+                    className={`p-3.5 rounded-xl border text-xs flex items-center gap-2.5 ${isLight
                         ? "bg-[#D1FAE5]/60 border-[#BBE7C9] text-[#183B2B]"
                         : "bg-[#6366F1]/10 border-[#6366F1]/30 text-[#CBD5E1]"
-                    }`}
+                      }`}
                   >
                     <Lock className={`w-4 h-4 shrink-0 ${isLight ? "text-[#39865A]" : "text-[#A78BFA]"}`} />
                     <span>
@@ -353,11 +337,10 @@ export default function QuickGuideModal() {
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className={`w-full py-2.5 rounded-lg font-semibold text-xs transition-colors duration-200 ${
-                    isLight
+                  className={`w-full py-2.5 rounded-lg font-semibold text-xs transition-colors duration-200 ${isLight
                       ? "bg-[#39865A] hover:bg-[#2F714B] text-white"
                       : "bg-[#6366F1] hover:bg-[#5558E6] text-white"
-                  }`}
+                    }`}
                 >
                   Close Guide
                 </button>

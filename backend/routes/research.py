@@ -160,6 +160,8 @@ async def list_research(
 
     if current_user:
         query = query.where(ResearchProject.user_id == current_user.id)
+    else:
+        query = query.where(ResearchProject.user_id.is_(None))
 
     result = await db.execute(query)
     projects = result.scalars().all()
@@ -183,7 +185,11 @@ async def list_research(
     return response
 
 @router.get("/research/{id}", response_model=ResearchDetailResponse)
-async def get_research_status(id: str, db: AsyncSession = Depends(get_db)):
+async def get_research_status(
+    id: str,
+    db: AsyncSession = Depends(get_db),
+    current_user: Optional[User] = Depends(get_current_user_optional),
+):
     query = select(ResearchProject).options(
         selectinload(ResearchProject.tasks),
         selectinload(ResearchProject.sources),
@@ -196,6 +202,11 @@ async def get_research_status(id: str, db: AsyncSession = Depends(get_db)):
 
     if not p:
         raise HTTPException(status_code=404, detail="Research project not found")
+    if p.user_id:
+        if not current_user:
+            raise HTTPException(status_code=401, detail="Authentication required")
+        if p.user_id != current_user.id:
+            raise HTTPException(status_code=403, detail="Not authorized")
 
     verified_count = sum(1 for c in p.claims if c.status == "verified")
     return ResearchDetailResponse(
@@ -216,7 +227,17 @@ async def get_research_status(id: str, db: AsyncSession = Depends(get_db)):
     )
 
 @router.get("/report/{id}")
-async def get_report(id: str, db: AsyncSession = Depends(get_db)):
+async def get_report(
+    id: str,
+    db: AsyncSession = Depends(get_db),
+    current_user: Optional[User] = Depends(get_current_user_optional),
+):
+    proj = (await db.execute(select(ResearchProject).where(ResearchProject.id == id))).scalars().first()
+    if proj and proj.user_id:
+        if not current_user:
+            raise HTTPException(status_code=401, detail="Authentication required")
+        if proj.user_id != current_user.id:
+            raise HTTPException(status_code=403, detail="Not authorized")
     result = await db.execute(select(Report).where(Report.research_id == id))
     report = result.scalars().first()
 
@@ -230,7 +251,17 @@ async def get_report(id: str, db: AsyncSession = Depends(get_db)):
         return {"content": report.content, "format": report.format}
 
 @router.post("/export")
-async def export_report(payload: ExportRequest, db: AsyncSession = Depends(get_db)):
+async def export_report(
+    payload: ExportRequest,
+    db: AsyncSession = Depends(get_db),
+    current_user: Optional[User] = Depends(get_current_user_optional),
+):
+    proj = (await db.execute(select(ResearchProject).where(ResearchProject.id == payload.research_id))).scalars().first()
+    if proj and proj.user_id:
+        if not current_user:
+            raise HTTPException(status_code=401, detail="Authentication required")
+        if proj.user_id != current_user.id:
+            raise HTTPException(status_code=403, detail="Not authorized")
     result = await db.execute(select(Report).where(Report.research_id == payload.research_id))
     report = result.scalars().first()
 

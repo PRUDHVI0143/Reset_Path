@@ -9,6 +9,43 @@ from reportlab.lib import colors
 
 import docx
 
+
+def generate_pdf_bytes(title: str, markdown_text: str) -> bytes:
+    buf = io.BytesIO()
+    doc = SimpleDocTemplate(buf, pagesize=letter)
+    styles = getSampleStyleSheet()
+    story = [Paragraph(title, styles["Title"]), Spacer(1, 12)]
+    for line in markdown_text.splitlines():
+        clean = line.strip().replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        if not clean:
+            story.append(Spacer(1, 6))
+        elif clean.startswith("# "):
+            story.append(Paragraph(clean[2:], styles["Heading1"]))
+        elif clean.startswith("## "):
+            story.append(Paragraph(clean[3:], styles["Heading2"]))
+        else:
+            story.append(Paragraph(clean, styles["Normal"]))
+    doc.build(story)
+    return buf.getvalue()
+
+
+def generate_docx_bytes(title: str, markdown_text: str) -> bytes:
+    d = docx.Document()
+    d.add_heading(title, level=0)
+    for line in markdown_text.splitlines():
+        clean = line.strip()
+        if not clean:
+            continue
+        if clean.startswith("# "):
+            d.add_heading(clean[2:], level=1)
+        elif clean.startswith("## "):
+            d.add_heading(clean[3:], level=2)
+        else:
+            d.add_paragraph(clean)
+    buf = io.BytesIO()
+    d.save(buf)
+    return buf.getvalue()
+
 class ExportService:
     @staticmethod
     def export_markdown(report_data: Dict[str, Any]) -> str:
